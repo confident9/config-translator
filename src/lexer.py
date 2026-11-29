@@ -1,7 +1,7 @@
 """Лексический анализатор для учебного конфигурационного языка."""
 
 import re
-from typing import List, Tuple
+from typing import List, Optional, Tuple
 
 from src.tokens import LexerError, Token, TokenType
 
@@ -88,7 +88,7 @@ class Lexer:
             f"(строка {self._line}, столбец {self._col})"
         )
 
-    def _match_punctuation(self) -> Token | None:
+    def _match_punctuation(self) -> Optional[Token]:
         """Проверяет многосимвольные и одиночные разделители."""
         two_char_map: Tuple[Tuple[str, TokenType], ...] = (
             (ARRAY_START_PREFIX, TokenType.ARRAY_START),

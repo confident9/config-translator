@@ -1,7 +1,7 @@
 """Интерфейс командной строки для транслятора конфигурации в YAML."""
 
 import sys
-from typing import TextIO
+from typing import Optional, TextIO
 
 from src.evaluator import EvaluationError, Evaluator
 from src.lexer import Lexer
@@ -22,9 +22,9 @@ def translate_text(source: str) -> str:
 
 
 def run_cli(
-    stdin_stream: TextIO | None = None,
-    stdout_stream: TextIO | None = None,
-    stderr_stream: TextIO | None = None,
+    stdin_stream: Optional[TextIO] = None,
+    stdout_stream: Optional[TextIO] = None,
+    stderr_stream: Optional[TextIO] = None,
 ) -> int:
     """Читает конфигурацию из stdin и выводит YAML в stdout."""
     in_stream = stdin_stream if stdin_stream is not None else sys.stdin
