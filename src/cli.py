@@ -15,8 +15,8 @@ EXIT_FAILURE = 1
 
 def translate_text(source: str) -> str:
     """Выполняет полный цикл трансляции текста конфигурации в YAML."""
-    tokens = Lexer(source).tokenize()
-    ast_tree = Parser(tokens).parse()
+    Lexer(source).tokenize()
+    ast_tree = Parser(source).parse()
     evaluated = Evaluator().evaluate(ast_tree)
     return serialize_yaml(evaluated)
 
