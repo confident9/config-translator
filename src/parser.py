@@ -2,7 +2,7 @@
 
 from typing import List, Union
 
-from lark import Lark, Token as LarkToken, Transformer, UnexpectedInput, v_args
+from lark import Lark, Token as lark_token, Transformer, UnexpectedInput, v_args
 
 from src.ast_nodes import (
     ArrayNode,
@@ -62,7 +62,11 @@ class AstBuilder(Transformer):
         return NumberNode(float(raw), raw, meta.line, meta.column)
 
     def array(self, meta, children) -> ArrayNode:
-        items = [child for child in children if not isinstance(child, LarkToken)]
+        items = [
+            child
+            for child in children
+            if not isinstance(child, lark_token)
+        ]
         return ArrayNode(items, meta.line, meta.column)
 
     def const_ref(self, meta, children) -> ConstantRefNode:
